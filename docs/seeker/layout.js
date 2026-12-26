@@ -5,7 +5,7 @@ export const decibels = (v) => `${v % 10 ? (v / 10).toFixed(1) : v / 10} dB`;
 const unite = (u) => (v) => `${v} ${u}`;
 const RYTHMES = ["Noires", "Croches", "Triolets", "Doubles-croches"];
 
-export const PIED = "Effet";
+export const PIED = "Effet", TEMPO = "Tempo", SYNC = "Sync";
 export const BLOCS = [
   { titre: "Fuzz", classe: "fuzz", actif: "Fuzz", groupes: [
     [{ nom: "Gain", titre: "Gain", texte: unite("dB") }, { nom: "Ton", titre: "Tonalité", texte: hertz }],

@@ -1,7 +1,7 @@
 {
   "id": "seeker",
   "name": "Seeker",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": "gtirard-inred",
   "description": "Fuzz and tempo-synced step filter for bass.",
   "platform": "1.1",

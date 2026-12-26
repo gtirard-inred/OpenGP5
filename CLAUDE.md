@@ -49,6 +49,10 @@ rythmique.
 - Portage en C : `firmwares/seeker/`. La chaîne (`dsp/seeker_fx.h`) est
   entrée → fuzz (`dsp/fuzz.h`) → Seeker (`dsp/seeker.h`) → limiteur. La fuzz
   vient du plugin « Fuzz Seeker » de Guillaume, sans son split graves/aigus.
+- **Pied** : appui court = effet on/off (au relâchement, motif calé sur
+  l'appui) ; maintenu 0,6 s = tap tempo, jusqu'à 2 s sans appui. Le calcul est
+  dans `nds32/tap.h`, avec un double en JavaScript dans `docs/seeker/tap.js`
+  (un test vérifie qu'ils donnent le même résultat). Accordeur : maintenir PARA.
 - **Plugin Audio Unit** pour Logic : `plugin/` (`plugin/build.sh`). Il
   compile le même code son et lit le même `params.h` que la pédale.
 - **Télécommande Bluetooth** pour téléphone : `docs/seeker/`, même interface

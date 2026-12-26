@@ -53,6 +53,7 @@ static void seeker_fx_init(seeker_fx_t *fx, float sample_rate, const int32_t *p)
 static void seeker_fx_param(seeker_fx_t *fx, uint32_t id, const int32_t *p)
 {
     if (id == GP5_P_ON || id == GP5_P_FUZZ || id == GP5_P_SEEKER) seeker_fx_switches(fx, p);
+    else if (id == GP5_P_SYNC) seeker_sync(&fx->s, (uint32_t)p[id] % 1000u);
     else seeker_fx_apply(fx, p);
 }
 

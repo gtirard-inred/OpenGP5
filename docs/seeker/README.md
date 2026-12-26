@@ -8,5 +8,7 @@ Règle la pédale depuis un téléphone, en Bluetooth, avec l'interface du plugi
 - Essayer sans pédale : `python3 -m http.server --directory docs`, puis http://localhost:8000/seeker/?simulate
 - Tests : `node --test docs/seeker/test/seeker.test.mjs`
 
+Le bouton Tap règle le tempo (taper des noires) et recale le motif au premier pas à chaque appui.
+
 Aspect : couleurs et tailles en haut de `index.html`, disposition et textes dans `layout.js`, bouton dans
 `potentiometre.svg` (partagé avec le plugin). Le Bluetooth et le protocole viennent de `docs/remote/`, non modifié.

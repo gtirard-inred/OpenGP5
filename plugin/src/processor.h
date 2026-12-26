@@ -42,6 +42,7 @@ private:
     struct Free { void operator()(engine_t* e) const { engine_free(e); } };
     int32_t value(int id) const
     {
+        if (id == GP5_P_SYNC) return 0;          // le tap tempo n'existe que sur la pédale
         const auto v = (int32_t) juce::roundToInt(values[(size_t) id]->load());
         return id == GP5_P_ON ? ! v : v;         // le pied est le bypass du plugin, inversé
     }

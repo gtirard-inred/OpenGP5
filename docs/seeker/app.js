@@ -2,11 +2,12 @@
 // utilisés tels quels. index.html?simulate : une pédale simulée, pour essayer la page sans rien brancher.
 import { connectPedal, bluetoothSupport } from "../remote/webble.js";
 import { Remote } from "../remote/remote.js";
-import { BLOCS, PIED, ANGLE, position, valeur } from "./layout.js";
+import { BLOCS, PIED, TEMPO, SYNC, ANGLE, position, valeur } from "./layout.js";
+import { Tap } from "./tap.js";
 
 const $ = (id) => document.getElementById(id);
 const simule = new URLSearchParams(location.search).has("simulate");
-let bluetooth = navigator.bluetooth, conn = null, remote = null, minuteur = null, tourne = null, occupe = false;
+let bluetooth = navigator.bluetooth, conn = null, remote = null, minuteur = null, tourne = null, occupe = false, dernierTap = -1e9;
 const vues = [];                                           // { d, montre(v) } : un par réglage affiché
 
 const etat = (t) => { $("etat").textContent = t; };
@@ -63,6 +64,24 @@ function potentiometre(r, d) {
   return boite;
 }
 
+// Tap tempo : chaque appui recale aussi le motif au premier pas (params.h, SYNC)
+function boutonTap(tempo, sync) {
+  const b = el("button", "tap", "Tap"), tap = new Tap();
+  b.type = "button"; b.setAttribute("aria-label", "Tap tempo");
+  const appui = (e) => {
+    const r = tap.add(e.timeStamp);
+    if (!r) return;
+    dernierTap = performance.now();
+    if (r.bpm) change(tempo, r.bpm);
+    const tour = (Math.floor(val(sync) / 1000) + 1) % 32, retard = Math.max(0, Math.min(999, Math.round(performance.now() - e.timeStamp)));
+    change(sync, tour * 1000 + retard);
+    b.classList.add("appui"); setTimeout(() => b.classList.remove("appui"), 90);
+  };
+  b.addEventListener("pointerdown", (e) => { if (e.button === 0) appui(e); });
+  b.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); appui(e); } });
+  return b;
+}
+
 function dessine() {
   const parNom = new Map(remote.desc.map((d) => [d.name, d])), trouve = (nom) => {
     const d = parNom.get(nom);
@@ -89,7 +108,9 @@ function dessine() {
   pied.type = "button";
   pied.onclick = () => change(d, val(d) ? 0 : 1);
   vues.push({ d, montre: (v) => { pied.setAttribute("aria-pressed", !!v); pied.textContent = v ? "Effet actif" : "Effet coupé"; } });
-  $("pedale").replaceChildren(panneau, pied);
+  const commandes = el("div", "commandes");
+  commandes.append(boutonTap(trouve(TEMPO), trouve(SYNC)), pied);
+  $("pedale").replaceChildren(panneau, commandes);
   montre();
 }
 
@@ -101,7 +122,7 @@ function ferme(message) {
 }
 
 async function releve() {                                  // la pédale a pu changer : son bouton, son pied
-  if (occupe || !remote || tourne !== null || document.hidden) return;
+  if (occupe || !remote || tourne !== null || document.hidden || performance.now() - dernierTap < 2500) return;   // ne pas retarder un tap
   occupe = true;
   try { if (await remote.poll() && remote && tourne === null) montre(); } catch { /* la coupure est signalée par onGone */ }
   finally { occupe = false; }

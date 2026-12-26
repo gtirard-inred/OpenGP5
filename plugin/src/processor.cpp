@@ -26,7 +26,7 @@ static juce::AudioProcessorValueTreeState::ParameterLayout layout()
     juce::AudioProcessorValueTreeState::ParameterLayout l;
     for (int i = 0; i < GP5_NPARAMS; ++i)
     {
-        if (i == GP5_P_ON) continue;             // le pied de la pédale : c'est le bypass du plugin
+        if (i == GP5_P_ON || i == GP5_P_SYNC) continue;      // le pied est le bypass du plugin ; SYNC, le tap tempo
         const auto& d = gp5_param_table[i];
         const juce::ParameterID pid { ids[i], 1 };
         const auto name = juce::String(d.group) + " - " + d.name;
@@ -55,7 +55,7 @@ SeekerProcessor::SeekerProcessor()
       state(*this, nullptr, "SeekerGP5", layout()), engine(engine_new())
 {
     for (int i = 0; i < GP5_NPARAMS; ++i)
-        values[(size_t) i] = state.getRawParameterValue(i == GP5_P_ON ? "BYPASS" : ids[i]);
+        if (i != GP5_P_SYNC) values[(size_t) i] = state.getRawParameterValue(i == GP5_P_ON ? "BYPASS" : ids[i]);
 }
 
 bool SeekerProcessor::isBusesLayoutSupported(const BusesLayout& b) const

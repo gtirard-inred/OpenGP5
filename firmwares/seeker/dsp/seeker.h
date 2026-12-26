@@ -63,6 +63,14 @@ static void seeker_set_output(seeker_t *s, float mix, float level_db)
 /* recommence le motif au premier pas */
 static void seeker_restart(seeker_t *s) { s->phase = 0; s->step = 0; }
 
+/* place le motif comme s'il était parti au premier pas il y a ms millisecondes (0..999) */
+static void seeker_sync(seeker_t *s, uint32_t ms)
+{
+    uint64_t pos = (uint64_t)(ms * (uint32_t)s->sr / 1000u) * s->inc;       /* en pas, 32 bits après la virgule */
+    s->phase = (uint32_t)pos;
+    s->step = (int)((uint32_t)(pos >> 32) % (uint32_t)s->steps);
+}
+
 /* d'abord sr, puis les trois seeker_set_*, puis ceci */
 static void seeker_start(seeker_t *s)
 {
