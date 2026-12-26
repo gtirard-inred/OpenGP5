@@ -46,14 +46,22 @@ rythmique.
 - Code source de référence : `seeker/Seeker.h` (+ `README.md`,
   `example.cpp`). **Float, mono, sur place, sans allocation, sans
   dépendance.** Expose `Init(sampleRate)` et `Process(float* buf, size_t n)`.
-- Portage en C : `firmwares/seeker/` (l'effet est dans `dsp/seeker.h`).
+- Portage en C : `firmwares/seeker/`. La chaîne (`dsp/seeker_fx.h`) est
+  entrée → fuzz (`dsp/fuzz.h`) → Seeker (`dsp/seeker.h`) → limiteur. La fuzz
+  vient du plugin « Fuzz Seeker » de Guillaume, sans son split graves/aigus.
+- **Plugin Audio Unit** pour Logic : `plugin/` (`plugin/build.sh`). Il
+  compile le même code son et lit le même `params.h` que la pédale.
+- **Télécommande Bluetooth** pour téléphone : `docs/seeker/`, même interface
+  que le plugin. Elle importe `docs/remote/` sans le modifier. Un réglage
+  ajouté dans `params.h` doit aussi l'être dans `docs/seeker/layout.js`,
+  `docs/seeker/simulate.js`, `plugin/src/editor.h` et `nds32/firmware.c`.
 - Coût : un filtre à variable d'état par échantillon ; recalcul des
   coefficients (`tanf`/`expf`) un échantillon sur huit. L'original fait
   aussi deux `logf` par échantillon ; le portage les fait seulement quand
   un réglage change.
 - Réglages + valeurs par défaut (chanson à 94 BPM) : steps 7, bpm 94,
   subdivision triolet, résonance (q) 0,87, minHz 155, maxHz 4600, mix 1,
-  niveau 0 dB. Internes fixes : glissement 5 ms, mode passe-bas.
+  niveau −12 dB. Internes fixes : glissement 5 ms, mode passe-bas.
 
 ## Comment intégrer un effet (règle d'or : ne jamais modifier le cœur d'OpenGP5)
 

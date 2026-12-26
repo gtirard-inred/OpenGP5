@@ -60,6 +60,9 @@ traduit en C, `firmware.h` la passerelle. En plus de l'original, la
 passerelle limite la sortie en douceur au-dessus de 0,8 (la résonance peut
 amplifier d'environ 20 dB) et fait un fondu de 5 ms au pied.
 
+Depuis, une fuzz est placée avant le Seeker (`fuzz.h`), et la chaîne complète
+est dans `seeker_fx.h`, partagée avec le plugin Audio Unit (`plugin/`).
+
 ## Les paramètres du Seeker
 
 Chaque réglage se déclare une fois dans `params.h` avec la macro
@@ -76,7 +79,7 @@ reçoit les changements et recalcule les valeurs internes du Seeker.
 | Fréq. basse | `minHz` | 40 – 2000 | 155 |
 | Fréq. haute | `maxHz` | 500 – 8000 | 4600 |
 | Mix | `mix` | 0 – 1 | 1 |
-| Niveau | `levelDb` | −24 – +24 | 0 |
+| Niveau | `levelDb` | −24 – +24 | −12 |
 
 Deux réglages restent internes, en valeur fixe, comme sur le plugin : le
 glissement entre pas (`glideMs`, 5 ms) et le mode (passe-bas). Les valeurs

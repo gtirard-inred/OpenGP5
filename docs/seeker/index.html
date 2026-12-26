@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fuzz Seeker</title>
+<meta name="description" content="Règle la fuzz et le Seeker de la GP-5 depuis un téléphone, en Bluetooth.">
+<meta name="theme-color" content="#2e2e2e">
+<link rel="icon" href="potentiometre.svg" type="image/svg+xml">
+<style>
+  /* Même charte que le plugin (plugin/src/editor.h) : fond, filets blancs, voyant jaune, Helvetica. */
+  :root { --fond: #2e2e2e; --trait: #fff; --texte: #fff; --eteint: #4a4a4a; --allume: #f0ff32; --bouton: 72px; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100dvh; background: var(--fond); color: var(--texte); font: 17px/1.4 Helvetica, Arial, sans-serif;
+         -webkit-tap-highlight-color: transparent;
+         padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid var(--trait); border-radius: 0; min-height: 48px; padding: 0 20px;
+           cursor: pointer; touch-action: manipulation; }
+  button:disabled { opacity: .4; }
+  :focus-visible { outline: 2px solid var(--allume); outline-offset: 2px; }
+  p { margin: 0; }
+
+  .etat { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; max-width: 760px; margin: 0 auto 12px; }
+  .erreur { max-width: 760px; margin: 0 auto 12px; padding: 12px 16px; border: 1px solid var(--allume); }
+  .accueil { max-width: 420px; margin: 14dvh auto 0; text-align: center; display: grid; gap: 20px; justify-items: center; }
+  .accueil img { width: 112px; }
+  .accueil h1 { margin: 0; font-size: 28px; }
+  .accueil button { width: 100%; font-weight: bold; }
+  .accueil a { color: inherit; }
+
+  /* le panneau : Fuzz (1 colonne), Seeker (2 colonnes) */
+  .panneau { max-width: 760px; margin: 0 auto; border: 1px solid var(--trait); display: grid; grid-template-columns: 1fr 2fr; }
+  .bloc + .bloc { border-left: 1px solid var(--trait); }
+  .titre { border-bottom: 1px solid var(--trait); padding: 14px 8px 6px; text-align: center; }
+  .titre h2 { margin: 0; font-size: 20px; }
+  .voyant { border: 0; padding: 0; width: 64px; min-height: 48px; }
+  .voyant::before { content: ""; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background: var(--eteint); }
+  .voyant[aria-checked=true]::before { background: var(--allume); }
+  .groupe { display: grid; }
+  .groupe + .groupe { border-top: 1px solid var(--trait); }
+  .seeker .groupe { grid-template-columns: 1fr 1fr; }
+
+  .reglage { display: grid; justify-items: center; gap: 6px; padding: 14px 4px; text-align: center; min-width: 0; }
+  .bouton { width: var(--bouton); height: var(--bouton); touch-action: none; cursor: ns-resize; border-radius: 50%; user-select: none; -webkit-user-select: none; }
+  .bouton img { width: 100%; height: 100%; display: block; pointer-events: none; }
+  .valeur { min-height: 1.4em; white-space: nowrap; }
+
+  .pied { display: block; width: 100%; max-width: 760px; margin: 12px auto 0; min-height: 64px; font-size: 20px; font-weight: bold; }
+  .pied[aria-pressed=true] { background: var(--allume); color: #181413; border-color: var(--allume); }
+
+  /* téléphone tenu droit : Fuzz au-dessus du Seeker, deux boutons par ligne */
+  @media (max-width: 559px) {
+    .panneau { grid-template-columns: 1fr; }
+    .bloc + .bloc { border-left: 0; border-top: 1px solid var(--trait); }
+    .fuzz .groupe { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="etat"><span id="etat" role="status">Non connecté</span><button type="button" id="couper" hidden>Déconnecter</button></div>
+<p class="erreur" id="erreur" role="alert" hidden></p>
+
+<main>
+  <section class="accueil" id="accueil">
+    <img src="potentiometre.svg" alt="">
+    <h1>Fuzz Seeker</h1>
+    <p>Allume la pédale, puis choisis «&nbsp;OpenGP5&nbsp;» dans la liste.</p>
+    <button type="button" id="connecter">Connecter la pédale</button>
+  </section>
+  <section id="pedale" hidden></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

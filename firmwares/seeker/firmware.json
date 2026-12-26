@@ -1,8 +1,9 @@
 {
   "id": "seeker",
   "name": "Seeker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "gtirard-inred",
-  "description": "Tempo-synced step filter for bass.",
-  "platform": "1.1"
+  "description": "Fuzz and tempo-synced step filter for bass.",
+  "platform": "1.1",
+  "bluetooth": true
 }

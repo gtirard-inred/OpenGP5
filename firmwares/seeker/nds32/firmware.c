@@ -1,4 +1,4 @@
-/* Seeker, côté contrôles et écran.
+/* Fuzz et Seeker, côté contrôles et écran. Réglages aussi à distance : docs/seeker/ (Bluetooth).
  *
  *   tourner PARA    choisir une ligne ; cliquer pour régler, cliquer encore pour finir
  *   maintenir PARA  accordeur (un appui sur un contrôle le ferme)
@@ -9,9 +9,10 @@
 #include "gp5_ui.h"
 #include "fonts/sans_16.h"
 
-static const uint8_t rows[] = { GP5_P_BPM, GP5_P_SUBDIV, GP5_P_STEPS, GP5_P_RESO,
+static const uint8_t rows[] = { GP5_P_FUZZ, GP5_P_FGAIN, GP5_P_FTONE, GP5_P_FMIX, GP5_P_FLEVEL,
+                                GP5_P_SEEKER, GP5_P_BPM, GP5_P_SUBDIV, GP5_P_STEPS, GP5_P_RESO,
                                 GP5_P_MINHZ, GP5_P_MAXHZ, GP5_P_MIX, GP5_P_LEVEL };
-static const int16_t steps[] = { 1, 0, 1, 1, 5, 100, 5, 5 };         /* par cran ; niveau : 0,5 dB */
+static const int16_t steps[] = { 0, 1, 100, 5, 5,  0, 1, 0, 1, 1, 5, 100, 5, 5 };    /* par cran ; niveaux : 0,5 dB */
 static gp5_ui_page_t page = { .rows = rows, .n = sizeof rows, .steps = steps, .font = &gp5_font_sans_16, .row_h = 20 };
 
 static void show_on(void)
